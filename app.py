@@ -2507,7 +2507,7 @@ def extrair_texto_1_torneio(imagens: list, informacao_complementar: str = "") ->
     )
 
     from urllib.parse import unquote
-    return unquote(response.content[0].text)
+    return unquote("".join(b.text for b in response.content if b.type == "text"))
 
 
 def extrair_texto_lote_1_torneio(imagem) -> str:
@@ -2537,7 +2537,7 @@ def extrair_texto_lote_1_torneio(imagem) -> str:
     )
 
     from urllib.parse import unquote
-    return unquote(response.content[0].text)
+    return unquote("".join(b.text for b in response.content if b.type == "text"))
 
 
 def gerar_mensagem_organizadores_claude(
@@ -2616,7 +2616,7 @@ Instruções:
     )
 
     from urllib.parse import unquote
-    return unquote(response.content[0].text)
+    return unquote("".join(b.text for b in response.content if b.type == "text"))
 
 
 # =========================================
