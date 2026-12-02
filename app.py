@@ -2501,7 +2501,8 @@ def extrair_texto_1_torneio(imagens: list, informacao_complementar: str = "") ->
 
     response = claude.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=512,
+        max_tokens=2048,
+        thinking={"type": "between_tools"},
         system=PROMPT_SISTEMA_EXTRACAO,
         messages=[{"role": "user", "content": conteudo}],
     )
@@ -2531,7 +2532,8 @@ def extrair_texto_lote_1_torneio(imagem) -> str:
 
     response = claude.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=512,
+        max_tokens=2048,
+        thinking={"type": "between_tools"},
         system=PROMPT_SISTEMA_EXTRACAO,
         messages=[{"role": "user", "content": conteudo}],
     )
@@ -2611,7 +2613,8 @@ Instruções:
 
     response = claude.messages.create(
         model="claude-sonnet-5-5",
-        max_tokens=1024,
+        max_tokens=2048,
+        thinking={"type": "between_tools"},
         messages=[{"role": "user", "content": prompt}],
     )
 
